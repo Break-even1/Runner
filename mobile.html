@@ -249,7 +249,7 @@ window.addEventListener("pointerup",()=>{st.held=false});
 $("mu").onclick=()=>{window.mute=!window.mute;$("mu").textContent=window.mute?"🔇":"🔊"};
 if(!document.documentElement.requestFullscreen)$("fs").style.display="none";
 $("fs").onclick=()=>{const a=$("app");if(document.fullscreenElement)document.exitFullscreen();else if(a.requestFullscreen)a.requestFullscreen()};
-reset();fit();addEventListener("resize",fit);hud();$("best").textContent=bestGet()?"🏆 أعلى نتيجة: "+bestGet()+"/50":"";requestAnimationFrame(loop);
+reset();st.mode="idle";fit();addEventListener("resize",fit);hud();$("best").textContent=bestGet()?"🏆 أعلى نتيجة: "+bestGet()+"/50":"";requestAnimationFrame(loop);
 </script>
 </body>
 </html>

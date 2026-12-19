@@ -223,7 +223,7 @@ $("stage").addEventListener("pointerdown",e=>{if(e.target.closest(".box"))return
 window.addEventListener("pointerup",()=>{st.held=false});
 $("mu").onclick=()=>{window.mute=!window.mute;$("mu").textContent=window.mute?"🔇":"🔊"};
 $("fs").onclick=()=>{const a=$("app");if(document.fullscreenElement)document.exitFullscreen();else if(a.requestFullscreen)a.requestFullscreen()};
-reset();hud();$("best").textContent=bestGet()?"🏆 أعلى نتيجة: "+bestGet()+"/50":"";requestAnimationFrame(loop);
+reset();st.mode="idle";hud();$("best").textContent=bestGet()?"🏆 أعلى نتيجة: "+bestGet()+"/50":"";requestAnimationFrame(loop);
 </script>
 </body>
 </html>
