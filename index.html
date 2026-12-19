@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-even Runner</title>
+<style>
+  :root { --bg:#fbfaf7; --ink:#1d2433; --muted:#5d6678; --line:#1d2433; --accent:#1f6f5c; --accent-ink:#ffffff; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161a22; --ink:#eef0f4; --muted:#a3abbb; --line:#eef0f4; --accent:#5cc7a8; --accent-ink:#10231d; --card:#1e2330; }
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:"Segoe UI",Helvetica,Arial,system-ui,sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+  main { width:100%; max-width:560px; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.2rem,8vw,3.4rem); line-height:1.1; margin:0 0 10px; text-align:center; letter-spacing:-0.02em; }
+  p.sub { text-align:center; color:var(--muted); margin:0 0 32px; font-size:1.1rem; }
+  .choices { display:grid; gap:14px; }
+  a.choice { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 24px; background:var(--card); color:var(--ink); text-decoration:none; border:2px solid var(--line); border-radius:6px; box-shadow:5px 5px 0 var(--line); transition:transform .12s, box-shadow .12s; }
+  a.choice:hover, a.choice:focus-visible { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--line); outline:none; }
+  a.choice:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  a.choice.rec { background:var(--accent); color:var(--accent-ink); }
+  .t { font-size:1.35rem; font-weight:700; }
+  .d { font-size:.95rem; opacity:.85; margin-top:4px; }
+  .go { font-size:1.6rem; }
+  @media (prefers-reduced-motion: reduce) { a.choice { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Break-even Runner</h1>
+  <p class="sub">Choose how you want to play</p>
+  <div class="choices">
+    <a class="choice" id="pc" href="pc.html">
+      <span><div class="t">PC</div><div class="d">Best on a laptop or desktop</div></span>
+      <span class="go" aria-hidden="true">&#8594;</span>
+    </a>
+    <a class="choice" id="mobile" href="mobile.html">
+      <span><div class="t">Mobile</div><div class="d">Best on a phone or tablet</div></span>
+      <span class="go" aria-hidden="true">&#8594;</span>
+    </a>
+  </div>
+</main>
+<script>
+  // Highlight the likely best option for this device, without redirecting
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 700;
+  document.getElementById(isMobile ? "mobile" : "pc").classList.add("rec");
+</script>
+</body>
+</html>
